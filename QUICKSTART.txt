@@ -1,0 +1,63 @@
+TaskbarZones 1.0    Windows x64 English portable edition
+
+Getting started
+
+Verify the ZIP against SHA256SUMS.txt. In PowerShell, run
+Get-FileHash .\TaskbarZones-1.0-en-US-windows-x64.zip
+This build is unsigned. Extract the entire ZIP into a writable folder.
+Keep _internal next to TaskbarZones.exe, then double-click the EXE.
+Exit any other instance from the tray first. Keep editions in separate folders.
+
+First launch
+
+The Default workspace sits at the bottom center of the primary display.
+Favorites contains File Explorer and Notepad. Tools contains Calculator and
+Snipping Tool. System contains Settings and Task Manager. Windows components
+that have been removed may be unavailable.
+Import taskbar pins adds local shortcuts on request. In Appearance, enable
+Show unpinned windows to add the Running zone. Reset zones affects only the
+active workspace. Importing config.example.json replaces the entire draft.
+
+Using the bar
+
+Click an icon to launch, switch to or minimize a window. Hover over a group
+to show previews. Click a card to switch or its top-right button to request
+that one window close. Scroll to cycle between windows.
+Drag an icon or a zone label to reorder it. Hold Shift to pause placement.
+Click a label to fold or expand a zone. From a collapsed bar, click a dot to
+focus that zone temporarily. The tray icon brings the bar back.
+Ctrl + Alt + Space searches the current workspace. Switch workspaces from a
+context menu or enable Ctrl + Alt + 1–9 under System.
+
+Appearance and motion
+
+Open Motion to preview a full-window Genie transition. The default is 320 ms.
+Try Lively for full motion or Smooth for a shorter response. Custom lets you
+enable and tune 29 effects, including their speed, spring and intensity.
+Automatic rendering prefers the GPU. DWM compatibility may show stepped edges.
+Protected windows can use an outline. Switching off motion keeps sorting,
+window switching and previews available. Use Appearance to change the theme,
+zone labels, spacing and handle. Double-click an app in Zones and apps to edit it.
+
+Upgrades, backups and exit
+
+Keep separate copies of the old config.json and config.json.bak. Copy the old
+config.json next to the new EXE before launching. Your saved names and timing
+stay intact. Subsequent saves replace the previous backup. For rollback, exit
+the new app and use the pre-upgrade backup with the original program.
+If you move the folder, set up Start at sign-in again in its new location.
+
+Workspaces and backups exports all workspaces, paths, launch arguments, icons
+and preferences. Import only trusted files. Review the draft and click Save to
+apply, or Cancel to discard. Dragging directly on the bar and switching from
+menus save immediately. Workspace switches leave other programs running.
+Quick docking can enable Windows taskbar auto-hide. Use System to dock with
+the Windows taskbar visible. Quit from the tray to release reserved space.
+If recovery fails, restart TaskbarZones or adjust Windows taskbar settings.
+
+Language and privacy
+
+The English language marker is en-US. Existing layout names stay as saved.
+Always share an original ZIP. Used folders can contain personal information.
+See PRIVACY.md and README.md. Open docs/Interactions.html in a browser to
+explore the 64 actions and their motion settings.

@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "_comment": "Each zone is a group on the bar. The apps array defines the display order.",
+  "bar": {
+    "height": 0,
+    "icon_size": 30,
+    "gap": 8,
+    "radius": 18,
+    "opacity": 0.97,
+    "show_labels": true,
+    "auto_hide": false,
+    "hide_delay_ms": 800,
+    "theme": "system",
+    "align": "center",
+    "dock": "floating",
+    "edge": "bottom",
+    "edge_lock": false,
+    "hide_taskbar": false,
+    "show_running": true,
+    "running_zone": "",
+    "magnify": true,
+    "magnify_scale": 1.5,
+    "magnify_spread": 2,
+    "label_style": "text",
+    "screen": -1,
+    "all_screens": false,
+    "hotkey_search": true,
+    "minimize_anim": true,
+    "minimize_target": true,
+    "minimize_ms": 320,
+    "skin": "fluent",
+    "blur": true,
+    "zone_capsules": true,
+    "zone_underline": true,
+    "zone_tint": 6,
+    "zone_gap": 6,
+    "icon_gap": 3,
+    "icon_tiles": false,
+    "tab_style": "dots",
+    "screen_uid": "",
+    "avoid_fullscreen": true,
+    "preview_windows": true,
+    "preview_delay_ms": 400,
+    "hotkey_modes": false,
+    "adaptive": true,
+    "renderer": "auto",
+    "motion_enabled": true,
+    "motion_mode": "lively",
+    "effects": {}
+  },
+  "zones": [
+    {
+      "id": "common",
+      "name": "Favorites",
+      "color": "#4C8DFF",
+      "collapsed": false,
+      "glyph": "folder",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "File Explorer",
+          "path": "%SystemRoot%\\explorer.exe"
+        },
+        {
+          "name": "Notepad",
+          "path": "%SystemRoot%\\System32\\notepad.exe"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools",
+      "color": "#22C55E",
+      "collapsed": false,
+      "glyph": "grid",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "Calculator",
+          "path": "%SystemRoot%\\System32\\calc.exe"
+        },
+        {
+          "name": "Snipping Tool",
+          "path": "ms-screenclip:"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "color": "#A855F7",
+      "collapsed": false,
+      "glyph": "stack",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "Settings",
+          "path": "ms-settings:"
+        },
+        {
+          "name": "Task Manager",
+          "path": "%SystemRoot%\\System32\\Taskmgr.exe"
+        }
+      ]
+    }
+  ],
+  "active_name": "Default",
+  "active_index": 0,
+  "profiles": [
+    {
+      "name": "Research",
+      "zones": [
+        {
+          "id": "preset-1-1",
+          "name": "Reading",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-1-2",
+          "name": "Writing",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "Notepad",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-1-3",
+          "name": "Data",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "Calculator",
+              "path": "%SystemRoot%\\System32\\calc.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-1-4",
+          "name": "Figures",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "File Explorer",
+              "path": "%SystemRoot%\\explorer.exe"
+            },
+            {
+              "name": "Snipping Tool",
+              "path": "ms-screenclip:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Stocks",
+      "zones": [
+        {
+          "id": "preset-2-1",
+          "name": "Markets",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-2-2",
+          "name": "Trade log",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "Notepad",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            },
+            {
+              "name": "Calculator",
+              "path": "%SystemRoot%\\System32\\calc.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-2-3",
+          "name": "Review",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "Snipping Tool",
+              "path": "ms-screenclip:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Coding",
+      "zones": [
+        {
+          "id": "preset-3-1",
+          "name": "Development",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-3-2",
+          "name": "Environment",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "Task Manager",
+              "path": "%SystemRoot%\\System32\\Taskmgr.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-3-3",
+          "name": "Terminal",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-3-4",
+          "name": "Docs",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "File Explorer",
+              "path": "%SystemRoot%\\explorer.exe"
+            },
+            {
+              "name": "Notepad",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Everyday",
+      "zones": [
+        {
+          "id": "preset-4-1",
+          "name": "Chat",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-2",
+          "name": "Browsers",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-3",
+          "name": "Media",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-4",
+          "name": "Files",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "File Explorer",
+              "path": "%SystemRoot%\\explorer.exe"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles_seeded": true
+}

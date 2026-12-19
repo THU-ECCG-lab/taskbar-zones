@@ -1,0 +1,28 @@
+# Generated files and local state
+
+venv/
+__pycache__/
+*.py[cod]
+logs/
+
+# Local configuration contains personal paths. Publish config.example.json instead.
+config.json
+config.json.*
+*.selftest.bak
+
+# Local captures and renders are never committed.
+preview/
+docs/images/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Local test output
+.test-output/
+
+# Local release artifacts
+dist/

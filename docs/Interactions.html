@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactions and motion · TaskbarZones</title>
+<link rel="icon" href="../app.ico">
+<style>
+:root{--paper:#fcfdff;--ink:#182236;--muted:#58677c;--hair:#dfe5ee;--mist:#f3f6fa;--blue:#255ac4;--pick:#eaf1ff;--dim:#647792}
+*{box-sizing:border-box}html{scroll-padding-top:132px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.58 "Segoe UI","Microsoft YaHei UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,a,select,label{cursor:pointer}button{background:none;border:0}
+:focus-visible{outline:3px solid #4c8dff;outline-offset:3px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button:disabled{cursor:default;opacity:.48}button:active:not(:disabled){transform:scale(.98)}
+.wrap{width:min(1272px,93%);margin:auto}
+header{border-bottom:1px solid var(--hair);background:white;position:sticky;top:0;z-index:4}
+header .wrap,.brand,.actions,.tools,.search,.section-title,.count,.tag{display:flex;align-items:center}
+header .wrap{height:68px;justify-content:space-between;gap:16px}
+.brand{gap:10px;font-size:18px;font-weight:650;letter-spacing:-.5px}
+.brand img{width:32px;height:32px}.brand small{border-left:1px solid var(--hair);margin-left:9px;padding-left:18px;font-size:13px;color:var(--muted);letter-spacing:.04em;font-weight:500}
+.actions{gap:12px}.actions button{padding:8px 12px;font-size:14px;border-radius:7px;white-space:nowrap}
+#copy{color:white;font-weight:600;background:var(--blue);padding:9px 17px;display:flex;align-items:center;gap:9px}
+#copy:enabled:hover{background:#1549ac}#clear{color:var(--muted)}
+#clear:hover:enabled{background:var(--mist)}
+main.wrap{display:grid;grid-template-columns:198px minmax(0,1fr);gap:40px;padding:32px 0 64px}
+aside{align-self:start;position:sticky;top:100px}
+.list-label{color:var(--muted);font-size:12px;letter-spacing:.09em;padding:0 12px 12px}
+nav button,#picks{display:flex;align-items:center;width:100%;gap:12px;text-align:left;padding:10px 12px;border-radius:7px;margin-bottom:3px;line-height:22px}
+nav button:before{content:"";width:8px;height:8px;box-shadow:inset 0 0 0 1px #0001;background:var(--spot);border-radius:50%}
+nav button:first-child:before{background:var(--dim);width:4px;height:4px;border-radius:1px;box-shadow:5px 0 var(--dim),0 5px var(--dim),5px 5px var(--dim);margin:0 4px 5px 0}
+.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+nav button:hover,#picks:hover{background:var(--mist)}
+nav button[aria-pressed=true],#picks[aria-pressed=true]{color:#174fad;background:var(--pick);font-weight:600}
+#picks{margin-top:15px;border:1px solid var(--hair);gap:8px}
+#picks span{color:var(--blue);font-weight:600}
+aside p{font-size:12px;color:var(--muted);padding:10px 12px;line-height:1.8}
+.intro{position:relative;padding:0 0 25px}
+h1{font-size:28px;letter-spacing:-.45px;line-height:1.32;margin:0 0 10px;font-weight:650}
+.intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:calc(100% - 180px)}
+.trace{position:absolute;right:12px;top:0;width:152px;height:96px}
+.tools{position:sticky;top:68px;background:var(--paper);z-index:2;padding:12px 0;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--hair)}
+.search,select{border:1px solid var(--hair);border-radius:7px;background:var(--mist);padding:0 12px;height:38px}
+.search{gap:8px;flex:1;min-width:180px;color:var(--dim)}
+.search input{color:var(--ink);width:100%;border:none;background:transparent;outline:0;min-width:0}
+.search:focus-within{border-color:var(--blue)}
+select{background:white;max-width:190px}
+#total{margin-left:8px;color:var(--muted);font-size:13px;min-width:58px;text-align:right}
+.section-title{margin-top:24px;margin-bottom:9px;font-size:17px;font-weight:650;gap:10px}
+.section-title i{width:4px;height:17px;border-radius:3px;background:var(--spot)}
+.section-title small{font:12px "Consolas",monospace;color:var(--muted)}
+.grid{display:grid;grid-template-columns:36px 36fr 41fr 23fr;gap:12px;align-items:center}
+.legend{color:var(--muted);font-size:12px;background:var(--mist);padding:8px 12px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.item{position:relative;border-bottom:1px solid #e7ebf2;padding:16px 12px;transition:background-color 120ms ease-out}
+.item:hover{background:#f5f8fc}
+.item:has(input:checked){background:var(--pick);box-shadow:inset 3px 0 var(--blue)}
+.check{display:grid;place-items:center;min-height:40px}
+input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;cursor:pointer;margin:0}
+.title{display:flex;align-items:baseline;gap:9px;color:var(--ink);font-weight:600;font-size:15px}
+code{color:var(--dim);font:13px/1.5 Consolas,monospace}
+.trigger{display:block;font-size:13px;color:var(--muted);padding-top:4px;text-wrap:pretty}
+.behavior{padding-right:12px;font-size:13px;line-height:1.7;text-wrap:pretty;color:#344359}
+.tag{display:inline-flex;margin-right:6px;vertical-align:1px;line-height:1.6;font-size:11px;padding:0 5px;border-radius:4px;color:var(--muted);background:#e9eef4}
+.tag[data-kind="Animated"]{color:#1a55b4;background:#deebff}
+.ref{line-height:1.35;justify-self:start;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.ref a{display:inline-flex;gap:5px;font-size:14px;font-weight:600;align-items:center}
+.ref small{color:var(--muted);display:block;margin-top:5px;font-size:12px}
+.empty{padding:40px 12px;text-align:center;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);padding:26px 0;line-height:1.8}
+#message{position:fixed;z-index:5;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:#172438;border-radius:9px;padding:11px 18px;max-width:90vw}
+#message:empty{display:none}dialog{border:1px solid var(--hair);border-radius:12px;padding:22px;width:min(540px,93vw)}dialog::backdrop{background:#17243855}textarea{display:block;width:100%;height:180px;margin:12px 0;padding:10px}dialog button{float:right;color:var(--blue)}
+@media(max-width:1090px){main.wrap{grid-template-columns:170px minmax(0,1fr);gap:22px}.grid{grid-template-columns:24px 36fr 40fr 24fr;gap:10px}.behavior{padding-right:0}.title{font-size:14px;gap:6px}.ref a{font-size:13px}nav button{padding:9px 8px;gap:8px}}
+@media(max-width:890px){main.wrap{display:block;padding-top:22px}aside{position:static;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}nav{display:contents}.list-label,aside p,.brand small{display:none}nav button,#picks{width:auto;margin:0;gap:7px;padding:5px 10px;font-size:13px}.intro{padding-bottom:10px}.trace{display:none}.intro p{max-width:none}h1{font-size:24px}.wrap{width:94%}}
+@media(max-width:680px){.brand{font-size:15px;gap:6px}.brand img{width:26px;height:26px}.actions{gap:2px}.actions button,#copy{padding:7px 9px;font-size:13px}#copy svg{display:none}header .wrap{gap:4px;height:56px}.tools{top:56px;gap:6px}.search{min-width:120px;font-size:13px}.tools select{width:99px;padding:0 4px;font-size:13px}#total{font-size:12px;min-width:36px;margin-left:0}.legend{display:none}.grid.item{grid-template-columns:20px minmax(0,1fr);gap:6px 12px;align-items:start;padding:15px 8px}.behavior,.ref{grid-column:2}.ref small{display:inline-block;margin:0 0 0 9px}.check{min-height:22px}.title{font-size:15px}.section-title{padding-bottom:8px;border-bottom:1px solid var(--hair)}.trigger{font-size:13px}.ref{margin-top:4px}.intro p{font-size:13px}.actions button{min-height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active:not(:disabled){transform:none}}
+</style>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="../app.ico" alt="">TaskbarZones<small>v1.0</small></div>
+<div class="actions">
+<button id="clear" disabled>Clear</button>
+<button id="copy" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="2"/><path d="M10 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5.5A1.5 1.5 0 0 0 3 10h.5"/></svg><span id="copyLabel">Copy selected (0)</span></button>
+</div></div></header>
+<main class="wrap">
+<aside>
+<div class="list-label">Browse by area</div>
+<nav aria-label="Action groups" id="nav"></nav>
+<button id="picks" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="m4.5 8 2.5 2.5 5-5"/></svg>Selected only <span class="count" id="picked">0</span></button>
+<p>Copy the selected IDs, actions and reference links. Your browser remembers the choices locally. Select Clear to remove them.</p>
+</aside>
+<section>
+<div class="intro"><h1>Interactions and motion</h1>
+<p>Select actions to compare. Open a named example from <a href="https://designbookmark.com/motion" target="_blank" rel="noopener noreferrer">DesignBookmark Motion</a>.<br>Selections here leave your bar settings unchanged.</p>
+<svg class="trace" aria-hidden="true" viewBox="0 0 152 96" fill="none" stroke-width="1.5"><rect x="10" y="4" width="62" height="39" rx="7" fill="#edf3fe" stroke="#a5bde9"/><path d="M10 15h62" stroke="#a5bde9"/><path d="M18 10h3m3 0h3m3 0h3" stroke="#6591e4"/><path d="M53 30C83 18 115 23 117 70" stroke="#3974dd" stroke-dasharray="3 3"/><path d="m112 63 5 6 4-7" stroke="#3974dd"/><rect x="32" y="73" width="114" height="22" rx="9" stroke="#c5d2e4" fill="#f3f6fa"/><g fill="#bdcbe0"><rect x="40" y="78" width="12" height="12" rx="3"/><rect x="56" y="78" width="12" height="12" rx="3"/><rect x="78" y="78" width="12" height="12" rx="3"/><rect x="94" y="78" width="12" height="12" rx="3"/><rect x="110" y="78" width="12" height="12" rx="3" fill="#3974dd"/><rect x="126" y="78" width="12" height="12" rx="3"/></g></svg>
+</div>
+<div class="tools"><label class="search">
+<svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M12 12l4.5 4.5"/></svg>
+<input type="search" id="query" autocomplete="off" placeholder="Find an ID, action, effect or setting" aria-label="Search the list"></label>
+<select id="kind" aria-label="Feedback type"><option value="">All feedback</option><option value="Animated">Animated</option><option value="Instant">Instant</option><option value="System">System</option></select>
+<output id="total"></output></div>
+<div id="list"></div>
+<p class="note">Of 64 interactions, 51 use transitions. Some share a setting. Adjust 29 effects under Motion → Custom.<br>Links open the 16 original web references only when clicked. TaskbarZones implements the effects independently.</p>
+</section>
+</main>
+<div id="message" role="status"></div>
+<dialog id="manual"><h2>Copy selection</h2><p>Clipboard access is unavailable. Select the text and press Ctrl + C.</p><textarea id="selection" readonly aria-label="Selected items"></textarea><form method="dialog"><button autofocus>Done</button></form></dialog>
+<script>
+'use strict';
+const groups=[["Minimize and restore",[["M01","Minimize to an icon","With the bar expanded, minimize a pinned or running app.","A full window preview bends toward its icon. The GPU smooths the edges. Compatibility mode uses narrower strips where the curve is steepest.","Animated","genie-save","Window minimize"],["M02","Minimize to the handle","Wait for the bar to collapse and minimize a window.","The window shrinks toward the center of the dots, pill or slim handle. The bar stays collapsed.","Animated","genie-save","Window minimize"],["M03","Minimize to the center","Turn off icon targeting or minimize a window without a matching icon.","The preview moves to the middle of the bar. Protected or unavailable previews use an outline.","Animated","genie-save","Window minimize"],["M04","Move across displays","Minimize a window on a display without a bar.","The preview travels to the bar on the other display. With a bar on each display, it uses the local one first.","Animated","genie-save","Window minimize"],["M05","Preview the motion","Enable Genie in Motion. Set the duration and select Preview minimize.","The settings window demonstrates the effect. Other windows and saved settings stay as they are.","Animated","genie-save","Window minimize"],["M06","Restore with Genie","Choose a minimized window from an icon, preview, menu or search result.","A curved preview expands from the bar to the original position. The window returns at the end. Fast scrolling focuses only the final choice.","Animated","","Window restore"]]],["Icons and status",[["I01","Zoom and return","Move the pointer across the icons, then away.","Nearby icons rise in a tapering wave. The ends of the highlight follow in sequence. Icons spring back when the pointer leaves.","Animated","rubber-dock","Hover zoom · Hover highlight"],["I02","Fade zone labels","Enable labels and zoom. Hover in a zone with an overlay label.","The nearby label moves up and fades as icons rise. It returns as they settle. Other labels stay visible.","Animated","","Hover zoom"],["I03","Hover and press","Hover over an icon, press and release.","The icon nudges toward the pointer, compresses on press and springs back on release. Its click area stays the same.","Animated","magnetic-button","Magnetic press"],["I04","Read a tooltip","Pause over an icon, a dot or the plus sign in an empty zone.","The tooltip follows the pointer between icons. Its edges move separately and resize to fit the text.","Animated","morph-tooltip","Tooltips"],["I05","Open, switch or minimize","Click a pinned or running app.","A new app bounces as it launches. A running app brings up its first window. Click the active window again to minimize it.","Animated","","Launch bounce"],["I06","Track running apps","Open or close an app, or minimize every window in its group.","A bright long line marks the foreground, a short colored line the background and a hollow mark an entirely minimized group. Closing the last window removes the mark.","Animated","","Running status"],["I07","Count windows","Open another window of the same app or close one.","Digits roll separately. The badge fades when only one window remains.","Animated","odometer","Window count"],["I08","Update the Running zone","Show unpinned windows and open or close an unpinned app.","Windows group by process name. New groups pop into view. A count change reuses the icon.","Animated","","Icon entrance"],["I09","Launch bounce","Click an app that is closed.","The icon bounces gently until a window appears or four seconds pass.","Animated","","Launch bounce"],["I10","Attention pulse","A background app requests attention.","An orange mark pulses until you switch to the app or ten seconds pass.","Animated","","Attention pulse"],["I11","Preview grouped windows","Hover over an app with at least two windows.","Cards unfold in sequence. Click a card to switch or its top-right button to close that window. Larger groups use pages.","Animated","","Window previews"],["I12","Scroll between windows","Turn the wheel over a group icon or preview.","The selection cycles in the scroll direction. An arrow on the icon and the highlighted card follow the selection.","Animated","","Wheel switching"],["I13","Close one preview","Click the close button on a card.","Only that window receives a close request. Its app handles any unsaved changes.","System","",""]]],["Drag and pin",[["D01","Start dragging","Hold the left mouse button and move past the Windows drag threshold.","A tilted icon follows the pointer. Releasing it after a drag avoids an accidental click.","Animated","file-drop","Drop feedback"],["D02","Enter or leave a zone","Drag an icon or file into a zone and out again.","A tint and moving dashed outline appear around the target, expand and fade on exit.","Animated","file-drop","Drop feedback"],["D03","Pin a running app","Drag an icon from Running into a named zone.","The shortcut stays in the zone. Its icon pops in and a zone-colored highlight fades.","Animated","file-drop","Drop feedback · Icon entrance"],["D04","Move a pinned app","Drag a pinned icon to another zone.","The item appears at the drop position with a brief highlight. Source zone, position and path distinguish entries with the same name.","Animated","file-drop","Drag reflow · Drop feedback · Icon entrance"],["D05","Drop files","Drag supported files from the desktop or File Explorer.","The bar accepts EXE, LNK, URL, BAT and CMD files. The zone lights up and the last added icon pops in.","Animated","file-drop","Drop feedback · Icon entrance"],["D06","Fill an empty zone","Click the dashed plus sign.","The plus sign follows the pointer slightly, compresses on press and opens the editor for that zone.","Animated","magnetic-button","Magnetic press"],["D07","Reorder a zone","Drag an icon to another position in the same zone.","Neighbors make room and an insertion line follows the target. Release to keep the new order.","Animated","","Drag reflow"],["D08","Move a whole zone","Drag a label over the first or second half of another zone.","The target opens a gap on the chosen side. Release to move the entire group.","Animated","","Drag reflow"],["D09","Lock the layout briefly","Hold Shift before or during a drag.","The insertion marker disappears and drops are blocked. Release Shift while dragging to resume positioning.","Instant","",""]]],["Display and docking",[["B01","Collapse automatically","Enable collapse on pointer exit. Move away and wait. The default delay is 800 ms.","Icons on both sides move inward and fade. Width, height and corners contract together. Handle details appear near the end.","Animated","morph-island","Auto collapse"],["B02","Expand from the handle","Hover over the handle or click a blank part of it.","The bar grows from its current position. Icons return one by one and the outline settles gently. Motion can reverse partway.","Animated","morph-island","Auto collapse"],["B03","Show or hide manually","Click the tray icon or choose Show or hide the bar.","The floating bar expands from or contracts toward the edge as its content fades. A docked bar switches immediately.","Animated","sidebar-collapse","Manual collapse"],["B04","Change the edge","Choose Screen edge in the context menu or System.","Top and bottom favor horizontal rows. Side edges favor narrow columns. The handle and previews turn with the bar.","Instant","",""],["B05","Dock or undock","Use the bar menu, tray menu or System.","Docking reserves screen space and suspends automatic collapse. The menu shortcut also requests Windows taskbar auto-hide. System offers separate controls.","System","",""],["B06","Hide the Windows taskbar","While docked, toggle Auto-hide Windows taskbar.","The app reverses only changes it took over. On a crash, a temporary helper checks the original process and desktop session before attempting recovery.","System","",""],["B07","Choose displays","Select the primary display, a specific display or all displays and save.","The app remembers a specific display by identity, uses the primary display while it is offline and returns when it reconnects.","Instant","",""],["B08","Wrap icons","Add or remove icons, resize them or change the available space.","Rows wrap between and within zones. Drops follow the current row and column.","Instant","",""],["B09","Fold one zone","Click a zone label or its collapsed pill.","Icons gather toward the label and other zones fill the gap. Click again to expand. Each workspace remembers its own folds.","Animated","","Zone folding"],["B10","Jump to a zone","Click a colored dot on the collapsed bar.","The matching zone opens temporarily. The next normal expansion restores the previous combination.","Animated","","Auto collapse"],["B11","Move a glass highlight","Move the pointer over either glass theme.","A reflection follows the outline. Liquid Glass uses a wider, brighter highlight.","Animated","","Glass highlight"],["B12","Change the theme","Change colors or theme, or follow a system change.","Background, text, outlines and indicators fade to the new colors.","Animated","","Theme fade"],["B13","Keep full-screen apps clear","Enter or leave full screen on a display with a bar.","Only the covered bar, handle and previews hide. The previous state returns on exit.","Instant","",""]]],["Menus and search",[["S01","Open an icon menu","Right-click a pinned icon.","The menu grows sideways from the pointer, then vertically in the available direction. Submenus follow the same motion.","Animated","dynamic-menu","Context menus"],["S02","Manage running windows","Right-click an icon in Running.","A window list expands from the pointer. Switch windows, pin the app or close the group.","Animated","dynamic-menu","Context menus"],["S03","Open the bar or tray menu","Right-click the tray icon or an empty part of the bar.","The menu expands into the available space and resets when closed. Commands and shortcuts remain in place.","Animated","dynamic-menu","Context menus"],["S04","Open local search","Press Ctrl + Alt + Space or use the tray menu.","The search field expands from its center. Results appear in order while the field keeps keyboard focus.","Animated","command-palette","Search panel"],["S05","Filter and clear results","Type part of an app name or path.","Matching rows slide in. The list has up to 60 results with up to six rows visible. A message appears when nothing matches.","Animated","command-palette","List selection"],["S06","Select, launch or cancel","Use the arrow keys and Enter, double-click a result or press Esc.","The focused row moves slightly and lights up. Confirm to launch or switch. Cancel to close.","Animated","command-palette","List selection"]]],["Zones and settings",[["E01","Switch settings tabs","Choose any of the five tabs.","The highlight stretches to the new tab and list rows appear in sequence.","Animated","tab-pill","Tab switching"],["E02","Create, rename or recolor","Select a zone and use the buttons, or double-click its name.","After confirmation, the name, color dot and list update around the current selection.","Animated","","List selection"],["E03","Move or delete a zone","Select a zone. Move it up or down, or choose Delete zone.","Rows slide into place around the selection. Deleting a zone requires confirmation.","Animated","","List selection"],["E04","Add or edit an app","Add an app, double-click an entry or choose Edit.","Choose a local image as its icon. The app embeds a PNG that travels with exported backups.","Animated","","List selection"],["E05","Reorder, move or remove","Use the app list arrows, Move to zone or Remove from zone.","Selection follows the moved entry when the list updates. Save to apply.","Animated","","List selection"],["E06","Import pins or reset zones","Choose Import taskbar pins or confirm Reset zones.","New entries appear row by row. Reset restores Favorites, Tools and System in this workspace. Save to apply.","Animated","","List selection"],["E07","Drag a slider","Adjust opacity, size, rounding, spacing or zoom.","The thumb stretches and displays the value while dragging. It contracts on release. The preview refreshes after about 70 ms of inactivity.","Animated","jelly-slider","Sliders"],["E08","Change a switch","Toggle labels, zoom, docking, displays, shortcuts, Genie or icon targeting.","The thumb stretches toward its destination, then rounds off. Save to apply system and keyboard settings.","Animated","toggle-switch","Switches"],["E09","Adjust a number","Use the stepper for nearby icons or animation duration.","New values roll up or down. Keyboard and stepper buttons both work.","Animated","number-stepper","Number controls"],["E10","Use a drop-down","Choose a label style, edge or display.","The list opens in the available direction. Selection closes it and updates the text.","Animated","spring-dropdown","Drop-downs"],["E11","Save or cancel","Use the buttons at the bottom of settings.","A check mark follows a successful write. If saving fails, the draft stays available. Cancel restores the previous appearance.","Animated","loading-success","Save feedback"],["E12","Reload settings","Choose Reload settings or edit the configuration on disk.","Valid settings apply and the app requests a tray notification. A parse failure leaves the current interface intact.","Instant","",""],["E13","Manage startup or quit","Use the tray menu to set Start at sign-in or quit.","Startup is optional. Quitting releases reserved space, preview resources, animations, shortcuts and event listeners.","System","",""],["E14","Switch workspaces","Use a bar or tray menu, or enable Ctrl + Alt + 1–9.","The active set of zones and shortcuts changes. Expanded zones move into place. A collapsed bar updates its dots.","Animated","","Zone folding"],["E15","Back up and restore","Choose Export or Import in Workspaces and backups.","An import first replaces the draft. Check paths, zones and system options before saving.","Instant","",""],["E16","Adjust motion","Choose Minimal, Smooth, Lively or Custom in Motion.","The main switch controls transitions. Custom gives each effect an on/off switch, speed, spring and intensity.","Instant","",""],["E17","Adapt to rendering load","Enable automatic adaptation to refresh rate and load.","Motion follows elapsed time. Timing responds to submission cost, late frames and GPU load. Compatibility mode also adjusts strip count.","Instant","",""]]]];
+const colors=['#4c8dff','#23a675','#e79b21','#9265d8','#d5686e','#289ba9'];
+const $=id=>document.getElementById(id);
+const rows=groups.flatMap(g=>g[1]);
+const names=ref=>ref==='loading-success'?'Loading to success':ref.charAt(0).toUpperCase()+ref.slice(1).replaceAll('-',' ');
+const key='TaskbarZones.motion-selection.v1';
+const selected=new Set();
+try{for(const id of JSON.parse(localStorage.getItem(key)||'[]'))if(rows.some(r=>r[0]===id))selected.add(id)}catch{}
+let active=-1, only=false, timer;
+const say=msg=>{clearTimeout(timer);$('message').textContent=msg;timer=setTimeout(()=>$('message').textContent='',2800)};
+const buttons=[['All actions',rows],...groups].map(([title,items],i)=>{
+ const el=document.createElement('button');el.style.setProperty('--spot',colors[i-1]);
+ el.innerHTML=title+'<span class="count">'+items.length+'</span>';
+ el.onclick=()=>{active=i-1;only=false;$('query').value='';$('kind').value='';render();window.scrollTo(0,0)};
+ $('nav').appendChild(el);return el
+});
+function sync(){
+ $('copy').disabled=$('clear').disabled=selected.size===0;
+ $('copyLabel').textContent='Copy selected ('+selected.size+')';
+ $('picked').textContent=selected.size;
+ $('picks').setAttribute('aria-pressed',only);
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',!only&&active===i-1));
+}
+function itemHTML([id,title,trigger,feedback,type,ref,tuning]){
+ const example=ref?'<a href="https://designbookmark.com/motion/'+ref+'" target="_blank" rel="noopener noreferrer">'+names(ref)+' ↗</a>':'';
+ const link=example+'<small>'+(tuning||(type==='System'?'System':'Instant'))+'</small>';
+ return '<div class="grid item"><label class="check"><input type="checkbox" value="'+id+'" aria-label="'+id+' '+title+'" '+(selected.has(id)?'checked':'')+' id="row'+id+'"></label>'+
+ '<label for="row'+id+'"><span class="title"><code>'+id+'</code>'+title+'</span><span class="trigger">'+trigger+'</span></label>'+
+ '<div class="behavior"><span class="tag" data-kind="'+type+'">'+type+'</span>'+feedback+'</div><div class="ref">'+link+'</div></div>';
+}
+function render(){
+ const needle=$('query').value.trim().toLowerCase(), kind=$('kind').value;
+ let count=0, html='';
+ groups.forEach(([title,items],i)=>{
+   if(active>=0 && i!==active)return;
+   const matched=items.filter(r=>(!only||selected.has(r[0]))&&(!kind||r[4]===kind)&&
+    (title+' '+r.join(' ')+' '+names(r[5])).toLowerCase().includes(needle));
+   if(!matched.length)return;
+   count+=matched.length;
+   html+='<h2 class="section-title" style="--spot:'+colors[i]+'"><i></i>'+title+' <small>/ '+String(matched.length).padStart(2,'0')+'</small></h2>'+
+   '<div class="legend grid"><span>Pick</span><span>Action and trigger</span><span>What happens</span><span>Reference and setting</span></div>'+matched.map(itemHTML).join('');
+ });
+ $('list').innerHTML=html||'<p class="empty">'+(only&&!selected.size?'No selections yet. Choose All actions to get started.':'No matches. Try another keyword or filter.')+'</p>';
+ $('total').textContent=count+' / '+rows.length;
+ sync()
+}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify([...selected]))}catch{say('Your choices will last only until you close this page.')}
+ sync()
+}
+$('list').onchange=e=>{
+ const box=e.target;if(box.type!=='checkbox')return;
+ box.checked?selected.add(box.value):selected.delete(box.value);persist();if(only)render()
+};
+$('query').oninput=$('kind').onchange=()=>{render();window.scrollTo(0,0)};
+$('picks').onclick=()=>{only=!only;active=-1;$('query').value='';$('kind').value='';render();window.scrollTo(0,0)};
+$('clear').onclick=()=>{selected.clear();only=false;persist();render()};
+$('copy').onclick=async()=>{
+ const body=rows.filter(r=>selected.has(r[0])).map(([id,title,,,type,ref,tuning])=>id+' '+title+(tuning?' · '+tuning:'')+(ref?' · '+names(ref)+'  https://designbookmark.com/motion/'+ref:'')).join('\n');
+ const output='TaskbarZones · Selected actions and motion references\n'+body;
+ try{await navigator.clipboard.writeText(output);say('Copied selections ('+selected.size+')')}
+ catch{$('selection').value=output;$('manual').showModal();$('selection').select()}
+};
+render();
+</script>
+</body>
+</html>

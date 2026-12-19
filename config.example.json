@@ -1,0 +1,319 @@
+{
+  "version": 2,
+  "_comment": "分区栏配置：zones 里每个分区一张卡片，apps 顺序即显示顺序。",
+  "bar": {
+    "height": 0,
+    "icon_size": 30,
+    "gap": 8,
+    "radius": 18,
+    "opacity": 0.97,
+    "show_labels": true,
+    "auto_hide": false,
+    "hide_delay_ms": 800,
+    "theme": "system",
+    "align": "center",
+    "dock": "floating",
+    "edge": "bottom",
+    "edge_lock": false,
+    "hide_taskbar": false,
+    "show_running": true,
+    "running_zone": "",
+    "magnify": true,
+    "magnify_scale": 1.5,
+    "magnify_spread": 2,
+    "label_style": "text",
+    "screen": -1,
+    "all_screens": false,
+    "hotkey_search": true,
+    "minimize_anim": true,
+    "minimize_target": true,
+    "minimize_ms": 320,
+    "skin": "fluent",
+    "blur": true,
+    "zone_capsules": true,
+    "zone_underline": true,
+    "zone_tint": 6,
+    "zone_gap": 6,
+    "icon_gap": 3,
+    "icon_tiles": false,
+    "tab_style": "dots",
+    "screen_uid": "",
+    "avoid_fullscreen": true,
+    "preview_windows": true,
+    "preview_delay_ms": 400,
+    "hotkey_modes": false,
+    "adaptive": true,
+    "renderer": "auto",
+    "motion_enabled": true,
+    "motion_mode": "lively",
+    "effects": {}
+  },
+  "zones": [
+    {
+      "id": "common",
+      "name": "常用",
+      "color": "#4C8DFF",
+      "collapsed": false,
+      "glyph": "folder",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "文件资源管理器",
+          "path": "%SystemRoot%\\explorer.exe"
+        },
+        {
+          "name": "记事本",
+          "path": "%SystemRoot%\\System32\\notepad.exe"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "工具",
+      "color": "#22C55E",
+      "collapsed": false,
+      "glyph": "grid",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "计算器",
+          "path": "%SystemRoot%\\System32\\calc.exe"
+        },
+        {
+          "name": "截图工具",
+          "path": "ms-screenclip:"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "name": "系统",
+      "color": "#A855F7",
+      "collapsed": false,
+      "glyph": "stack",
+      "spacing": -1,
+      "apps": [
+        {
+          "name": "设置",
+          "path": "ms-settings:"
+        },
+        {
+          "name": "任务管理器",
+          "path": "%SystemRoot%\\System32\\Taskmgr.exe"
+        }
+      ]
+    }
+  ],
+  "active_name": "默认布局",
+  "active_index": 0,
+  "profiles": [
+    {
+      "name": "科研",
+      "zones": [
+        {
+          "id": "preset-1-1",
+          "name": "文献阅读",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-1-2",
+          "name": "笔记写作",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "记事本",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-1-3",
+          "name": "实验数据",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "计算器",
+              "path": "%SystemRoot%\\System32\\calc.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-1-4",
+          "name": "图表资料",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "文件资源管理器",
+              "path": "%SystemRoot%\\explorer.exe"
+            },
+            {
+              "name": "截图工具",
+              "path": "ms-screenclip:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "股票",
+      "zones": [
+        {
+          "id": "preset-2-1",
+          "name": "行情",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-2-2",
+          "name": "交易记录",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "记事本",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            },
+            {
+              "name": "计算器",
+              "path": "%SystemRoot%\\System32\\calc.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-2-3",
+          "name": "复盘",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "截图工具",
+              "path": "ms-screenclip:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "编程",
+      "zones": [
+        {
+          "id": "preset-3-1",
+          "name": "开发",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-3-2",
+          "name": "环境",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "任务管理器",
+              "path": "%SystemRoot%\\System32\\Taskmgr.exe"
+            }
+          ]
+        },
+        {
+          "id": "preset-3-3",
+          "name": "终端",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-3-4",
+          "name": "文档",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "文件资源管理器",
+              "path": "%SystemRoot%\\explorer.exe"
+            },
+            {
+              "name": "记事本",
+              "path": "%SystemRoot%\\System32\\notepad.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "日常",
+      "zones": [
+        {
+          "id": "preset-4-1",
+          "name": "通讯",
+          "color": "#4C8DFF",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-2",
+          "name": "浏览器",
+          "color": "#22C55E",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-3",
+          "name": "影音",
+          "color": "#F59E0B",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": []
+        },
+        {
+          "id": "preset-4-4",
+          "name": "文件管理",
+          "color": "#A855F7",
+          "collapsed": false,
+          "glyph": "auto",
+          "spacing": -1,
+          "apps": [
+            {
+              "name": "文件资源管理器",
+              "path": "%SystemRoot%\\explorer.exe"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "profiles_seeded": true
+}

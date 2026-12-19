@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>操作与动效清单 · TaskbarZones</title>
+<link rel="icon" href="../app.ico">
+<style>
+:root{--paper:#fcfdff;--ink:#182236;--muted:#58677c;--hair:#dfe5ee;--mist:#f3f6fa;--blue:#255ac4;--pick:#eaf1ff;--dim:#647792}
+*{box-sizing:border-box}html{scroll-padding-top:132px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.58 "Segoe UI","Microsoft YaHei UI",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,a,select,label{cursor:pointer}button{background:none;border:0}
+:focus-visible{outline:3px solid #4c8dff;outline-offset:3px}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button:disabled{cursor:default;opacity:.48}button:active:not(:disabled){transform:scale(.98)}
+.wrap{width:min(1272px,93%);margin:auto}
+header{border-bottom:1px solid var(--hair);background:white;position:sticky;top:0;z-index:4}
+header .wrap,.brand,.actions,.tools,.search,.section-title,.count,.tag{display:flex;align-items:center}
+header .wrap{height:68px;justify-content:space-between;gap:16px}
+.brand{gap:10px;font-size:18px;font-weight:650;letter-spacing:-.5px}
+.brand img{width:32px;height:32px}.brand small{border-left:1px solid var(--hair);margin-left:9px;padding-left:18px;font-size:13px;color:var(--muted);letter-spacing:.04em;font-weight:500}
+.actions{gap:12px}.actions button{padding:8px 12px;font-size:14px;border-radius:7px;white-space:nowrap}
+#copy{color:white;font-weight:600;background:var(--blue);padding:9px 17px;display:flex;align-items:center;gap:9px}
+#copy:enabled:hover{background:#1549ac}#clear{color:var(--muted)}
+#clear:hover:enabled{background:var(--mist)}
+main.wrap{display:grid;grid-template-columns:198px minmax(0,1fr);gap:40px;padding:32px 0 64px}
+aside{align-self:start;position:sticky;top:100px}
+.list-label{color:var(--muted);font-size:12px;letter-spacing:.09em;padding:0 12px 12px}
+nav button,#picks{display:flex;align-items:center;width:100%;gap:12px;text-align:left;padding:10px 12px;border-radius:7px;margin-bottom:3px;line-height:22px}
+nav button:before{content:"";width:8px;height:8px;box-shadow:inset 0 0 0 1px #0001;background:var(--spot);border-radius:50%}
+nav button:first-child:before{background:var(--dim);width:4px;height:4px;border-radius:1px;box-shadow:5px 0 var(--dim),0 5px var(--dim),5px 5px var(--dim);margin:0 4px 5px 0}
+.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+nav button:hover,#picks:hover{background:var(--mist)}
+nav button[aria-pressed=true],#picks[aria-pressed=true]{color:#174fad;background:var(--pick);font-weight:600}
+#picks{margin-top:15px;border:1px solid var(--hair);gap:8px}
+#picks span{color:var(--blue);font-weight:600}
+aside p{font-size:12px;color:var(--muted);padding:10px 12px;line-height:1.8}
+.intro{position:relative;padding:0 0 25px}
+h1{font-size:28px;letter-spacing:-.45px;line-height:1.32;margin:0 0 10px;font-weight:650}
+.intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:calc(100% - 180px)}
+.trace{position:absolute;right:12px;top:0;width:152px;height:96px}
+.tools{position:sticky;top:68px;background:var(--paper);z-index:2;padding:12px 0;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--hair)}
+.search,select{border:1px solid var(--hair);border-radius:7px;background:var(--mist);padding:0 12px;height:38px}
+.search{gap:8px;flex:1;min-width:180px;color:var(--dim)}
+.search input{color:var(--ink);width:100%;border:none;background:transparent;outline:0;min-width:0}
+.search:focus-within{border-color:var(--blue)}
+select{background:white;max-width:190px}
+#total{margin-left:8px;color:var(--muted);font-size:13px;min-width:58px;text-align:right}
+.section-title{margin-top:24px;margin-bottom:9px;font-size:17px;font-weight:650;gap:10px}
+.section-title i{width:4px;height:17px;border-radius:3px;background:var(--spot)}
+.section-title small{font:12px "Consolas",monospace;color:var(--muted)}
+.grid{display:grid;grid-template-columns:36px 36fr 41fr 23fr;gap:12px;align-items:center}
+.legend{color:var(--muted);font-size:12px;background:var(--mist);padding:8px 12px;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.item{position:relative;border-bottom:1px solid #e7ebf2;padding:16px 12px;transition:background-color 120ms ease-out}
+.item:hover{background:#f5f8fc}
+.item:has(input:checked){background:var(--pick);box-shadow:inset 3px 0 var(--blue)}
+.check{display:grid;place-items:center;min-height:40px}
+input[type=checkbox]{accent-color:var(--blue);width:17px;height:17px;cursor:pointer;margin:0}
+.title{display:flex;align-items:baseline;gap:9px;color:var(--ink);font-weight:600;font-size:15px}
+code{color:var(--dim);font:13px/1.5 Consolas,monospace}
+.trigger{display:block;font-size:13px;color:var(--muted);padding-top:4px;text-wrap:pretty}
+.behavior{padding-right:12px;font-size:13px;line-height:1.7;text-wrap:pretty;color:#344359}
+.tag{display:inline-flex;margin-right:6px;vertical-align:1px;line-height:1.6;font-size:11px;padding:0 5px;border-radius:4px;color:var(--muted);background:#e9eef4}
+.tag[data-kind="动效"]{color:#1a55b4;background:#deebff}
+.ref{line-height:1.35;justify-self:start;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+.ref a{display:inline-flex;gap:5px;font-size:14px;font-weight:600;align-items:center}
+.ref small{color:var(--muted);display:block;margin-top:5px;font-size:12px}
+.empty{padding:40px 12px;text-align:center;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);padding:26px 0;line-height:1.8}
+#message{position:fixed;z-index:5;bottom:22px;left:50%;transform:translateX(-50%);color:white;background:#172438;border-radius:9px;padding:11px 18px;max-width:90vw}
+#message:empty{display:none}dialog{border:1px solid var(--hair);border-radius:12px;padding:22px;width:min(540px,93vw)}dialog::backdrop{background:#17243855}textarea{display:block;width:100%;height:180px;margin:12px 0;padding:10px}dialog button{float:right;color:var(--blue)}
+@media(max-width:1090px){main.wrap{grid-template-columns:170px minmax(0,1fr);gap:22px}.grid{grid-template-columns:24px 36fr 40fr 24fr;gap:10px}.behavior{padding-right:0}.title{font-size:14px;gap:6px}.ref a{font-size:13px}nav button{padding:9px 8px;gap:8px}}
+@media(max-width:890px){main.wrap{display:block;padding-top:22px}aside{position:static;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}nav{display:contents}.list-label,aside p,.brand small{display:none}nav button,#picks{width:auto;margin:0;gap:7px;padding:5px 10px;font-size:13px}.intro{padding-bottom:10px}.trace{display:none}.intro p{max-width:none}h1{font-size:24px}.wrap{width:94%}}
+@media(max-width:680px){.brand{font-size:15px;gap:6px}.brand img{width:26px;height:26px}.actions{gap:2px}.actions button,#copy{padding:7px 9px;font-size:13px}#copy svg{display:none}header .wrap{gap:4px;height:56px}.tools{top:56px;gap:6px}.search{min-width:120px;font-size:13px}.tools select{width:99px;padding:0 4px;font-size:13px}#total{font-size:12px;min-width:36px;margin-left:0}.legend{display:none}.grid.item{grid-template-columns:20px minmax(0,1fr);gap:6px 12px;align-items:start;padding:15px 8px}.behavior,.ref{grid-column:2}.ref small{display:inline-block;margin:0 0 0 9px}.check{min-height:22px}.title{font-size:15px}.section-title{padding-bottom:8px;border-bottom:1px solid var(--hair)}.trigger{font-size:13px}.ref{margin-top:4px}.intro p{font-size:13px}.actions button{min-height:36px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}button:active:not(:disabled){transform:none}}
+</style>
+<body>
+<header><div class="wrap">
+<div class="brand"><img src="../app.ico" alt="">TaskbarZones<small>v1.0</small></div>
+<div class="actions">
+<button id="clear" disabled>清空</button>
+<button id="copy" disabled><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="9" height="9" rx="2"/><path d="M10 3.5V3a1.5 1.5 0 0 0-1.5-1.5H3A1.5 1.5 0 0 0 1.5 3v5.5A1.5 1.5 0 0 0 3 10h.5"/></svg><span id="copyLabel">复制所选 (0)</span></button>
+</div></div></header>
+<main class="wrap">
+<aside>
+<div class="list-label">按操作位置查看</div>
+<nav aria-label="操作分组" id="nav"></nav>
+<button id="picks" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="m4.5 8 2.5 2.5 5-5"/></svg>只看已选 <span class="count" id="picked">0</span></button>
+<p>勾选后可复制编号、操作和参考链接。选择只保存在本机浏览器，点击「清空」即可清除。</p>
+</aside>
+<section>
+<div class="intro"><h1>操作与动效清单</h1>
+<p>勾选想调整的操作，点击英文名称查看 <a href="https://designbookmark.com/motion" target="_blank" rel="noopener noreferrer">DesignBookmark Motion</a> 示例。<br>这里的选择只用来讨论方案，不会更改分区栏。</p>
+<svg class="trace" aria-hidden="true" viewBox="0 0 152 96" fill="none" stroke-width="1.5"><rect x="10" y="4" width="62" height="39" rx="7" fill="#edf3fe" stroke="#a5bde9"/><path d="M10 15h62" stroke="#a5bde9"/><path d="M18 10h3m3 0h3m3 0h3" stroke="#6591e4"/><path d="M53 30C83 18 115 23 117 70" stroke="#3974dd" stroke-dasharray="3 3"/><path d="m112 63 5 6 4-7" stroke="#3974dd"/><rect x="32" y="73" width="114" height="22" rx="9" stroke="#c5d2e4" fill="#f3f6fa"/><g fill="#bdcbe0"><rect x="40" y="78" width="12" height="12" rx="3"/><rect x="56" y="78" width="12" height="12" rx="3"/><rect x="78" y="78" width="12" height="12" rx="3"/><rect x="94" y="78" width="12" height="12" rx="3"/><rect x="110" y="78" width="12" height="12" rx="3" fill="#3974dd"/><rect x="126" y="78" width="12" height="12" rx="3"/></g></svg>
+</div>
+<div class="tools"><label class="search">
+<svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.7"/><path d="M12 12l4.5 4.5"/></svg>
+<input type="search" id="query" autocomplete="off" placeholder="搜索编号、操作、动效或设置" aria-label="搜索清单"></label>
+<select id="kind" aria-label="反馈方式"><option value="">全部反馈</option><option value="动效">连续动效</option><option value="即时">即时变化</option><option value="系统">系统行为</option></select>
+<output id="total"></output></div>
+<div id="list"></div>
+<p class="note">共 64 个触发场景，其中 51 个带过渡。多个场景可以共用一项设置。到「动效 → 自定义」可分别调节 29 项。<br>英文链接是最初的 16 组网页参考。各项效果由本项目独立实现，外部页面仅在点击后打开。</p>
+</section>
+</main>
+<div id="message" role="status"></div>
+<dialog id="manual"><h2>复制所选项目</h2><p>浏览器没有授予剪贴板权限。选中文本后按 Ctrl + C。</p><textarea id="selection" readonly aria-label="已选项目"></textarea><form method="dialog"><button autofocus>完成</button></form></dialog>
+<script>
+'use strict';
+const groups=[
+ [
+  "整窗缩入与还原",
+  [
+   [
+    "M01",
+    "最小化到对应图标",
+    "展开分区栏，最小化一个已固定或正在运行的窗口",
+    "先用完整窗口预览起步，再由 GPU 连续弯曲并平滑边缘。兼容方式将更多窄带用在弯曲最明显的地方。",
+    "动效",
+    "genie-save",
+    "整窗缩入"
+   ],
+   [
+    "M02",
+    "最小化到收起手柄",
+    "等分区栏收起再最小化窗口",
+    "整窗缩向彩色分区点、灵动胶囊或极简横条的中心，分区栏保持收起。",
+    "动效",
+    "genie-save",
+    "整窗缩入"
+   ],
+   [
+    "M03",
+    "最小化到栏中部",
+    "关闭「优先对准应用图标」，或没有匹配图标",
+    "整窗预览缩入分区栏中心。受保护或无法预览的窗口只显示轮廓。",
+    "动效",
+    "genie-save",
+    "整窗缩入"
+   ],
+   [
+    "M04",
+    "跨屏最小化",
+    "分区栏仅在另一块屏幕时最小化窗口",
+    "整窗从原位跨屏缩入图标或标签。每屏一条时优先使用窗口所在屏。",
+    "动效",
+    "genie-save",
+    "整窗缩入"
+   ],
+   [
+    "M05",
+    "预览缩入效果",
+    "在「动效」页开启整窗 Genie，调整基础时长后点「预览缩入」",
+    "用设置窗口的整窗预览演示 Genie 缩入。预览不最小化其他窗口，也不保存改动。",
+    "动效",
+    "genie-save",
+    "整窗缩入"
+   ],
+   [
+    "M06",
+    "反向 Genie 展开",
+    "从图标、卡片、菜单或搜索选择已最小化窗口",
+    "内容从分区栏沿曲面展开到原位，结束时还原真实窗口。快速滚动只让最后选择的窗口取得焦点。",
+    "动效",
+    "",
+    "反向展开"
+   ]
+  ]
+ ],
+ [
+  "图标与运行状态",
+  [
+   [
+    "I01",
+    "悬停放大与移出复位",
+    "在图标上移动鼠标，再移出分区栏",
+    "放大沿相邻图标衰减，底色两端先后跟随鼠标，移出后弹性复位。",
+    "动效",
+    "rubber-dock",
+    "悬停放大 · 跟随高亮"
+   ],
+   [
+    "I02",
+    "分区标签渐隐与恢复",
+    "开启显示分区名称和放大，移入有浮层标签的分区",
+    "附近的分区名随图标弹起而上移淡出，回落时恢复。其他分区保持可读。",
+    "动效",
+    "",
+    "悬停放大"
+   ],
+   [
+    "I03",
+    "悬停与按下高亮",
+    "鼠标移入、按住或松开图标",
+    "图标轻微靠近指针，按下时收紧，松开回弹。原来的点击范围不变。",
+    "动效",
+    "magnetic-button",
+    "磁吸按压"
+   ],
+   [
+    "I04",
+    "查看提示文字",
+    "在图标、色点标签或空分区加号上停留",
+    "提示框随鼠标在图标之间移动，前后两端分别跟随，宽度和高度适配内容。",
+    "动效",
+    "morph-tooltip",
+    "悬停提示"
+   ],
+   [
+    "I05",
+    "启动、切换或最小化",
+    "点击固定图标或“运行中”的图标",
+    "未运行时打开程序并弹跳。已运行时切到首个窗口，前台窗口再次点击会最小化。",
+    "动效",
+    "",
+    "启动弹跳"
+   ],
+   [
+    "I06",
+    "运行指示条变化",
+    "打开、关闭应用或最小化所有同组窗口",
+    "前台为亮长线，后台为彩色短线，全部最小化时为空心短环。最后一个窗口关闭后消失。",
+    "动效",
+    "",
+    "运行状态"
+   ],
+   [
+    "I07",
+    "多窗口数量变化",
+    "同一程序打开第二个窗口，或关闭其中一个",
+    "窗口数量逐位滚动，只剩一个窗口时角标淡出。",
+    "动效",
+    "odometer",
+    "窗口计数"
+   ],
+   [
+    "I08",
+    "“运行中”分区变化",
+    "打开或关闭尚未固定的程序",
+    "按进程名归组，新出现的运行项弹入。只改变数量时沿用原有图标。",
+    "动效",
+    "",
+    "图标入场"
+   ],
+   [
+    "I09",
+    "启动弹跳",
+    "点击尚未运行的程序",
+    "启动过程中轻轻弹起，发现新窗口后停止，最长持续 4 秒。",
+    "动效",
+    "",
+    "启动弹跳"
+   ],
+   [
+    "I10",
+    "窗口提醒呼吸",
+    "后台程序请求注意",
+    "橙色指示条缓慢明暗交替，切到该程序后停止，最长持续 10 秒。",
+    "动效",
+    "",
+    "提醒呼吸"
+   ],
+   [
+    "I11",
+    "多窗口实时预览",
+    "悬停在含两个或更多窗口的程序上",
+    "卡片依次从分区栏旁展开。点击切换，右上角单独关闭对应窗口，过多时分页。",
+    "动效",
+    "",
+    "窗口预览"
+   ],
+   [
+    "I12",
+    "方向滚轮切换",
+    "在同组图标或预览卡片上滚动滚轮",
+    "按滚动方向循环选中窗口，图标显示方向箭头，预览选中项同步变化。",
+    "动效",
+    "",
+    "滚轮切换"
+   ],
+   [
+    "I13",
+    "关闭一张预览卡片",
+    "点击卡片右上角关闭键",
+    "只给该窗口发关闭请求。未保存内容仍由所属程序处理。",
+    "系统",
+    "",
+    ""
+   ]
+  ]
+ ],
+ [
+  "拖放与固定",
+  [
+   [
+    "D01",
+    "开始拖动图标",
+    "按住左键，移动超过系统拖动阈值",
+    "图标变为略带倾角的拖动卡片，拖动结束不会误触单击。",
+    "动效",
+    "file-drop",
+    "拖放反馈"
+   ],
+   [
+    "D02",
+    "进入或离开目标分区",
+    "将图标或文件移入分区，再移出",
+    "分区底色浮现，圆角虚线边框向外展开并流动，移出后淡去。",
+    "动效",
+    "file-drop",
+    "拖放反馈"
+   ],
+   [
+    "D03",
+    "固定运行中的程序",
+    "将“运行中”的图标拖入命名分区",
+    "程序固定到目标分区，新图标弹入，分区色高亮随后淡出。",
+    "动效",
+    "file-drop",
+    "拖放反馈 · 图标入场"
+   ],
+   [
+    "D04",
+    "跨分区移动固定项",
+    "把已固定的图标拖到另一个分区",
+    "对应条目在目标位置弹入并高亮。依来源分区、位置与路径区分重名条目。",
+    "动效",
+    "file-drop",
+    "拖拽让位 · 拖放反馈 · 图标入场"
+   ],
+   [
+    "D05",
+    "拖入桌面或资源管理器文件",
+    "从外部拖入一个或多个支持的文件",
+    "支持 exe、lnk、url、bat、cmd。成功添加后目标分区闪亮，最后加入的图标弹入。",
+    "动效",
+    "file-drop",
+    "拖放反馈 · 图标入场"
+   ],
+   [
+    "D06",
+    "空分区添加程序",
+    "点击空分区内的虚线加号",
+    "加号跟随鼠标微移，按下时收紧，点击后定位到该分区的编辑页面。",
+    "动效",
+    "magnetic-button",
+    "磁吸按压"
+   ],
+   [
+    "D07",
+    "分区内排序",
+    "拖动图标到同一分区的另一个位置",
+    "相邻图标自动让位，插入线跟随目标位置，松开后保留新顺序。",
+    "动效",
+    "",
+    "拖拽让位"
+   ],
+   [
+    "D08",
+    "整个分区移位",
+    "拖动分区标签到另一个分区的前半或后半",
+    "目标两侧让出空隙，松开后整组图标一起移动。",
+    "动效",
+    "",
+    "拖拽让位"
+   ],
+   [
+    "D09",
+    "临时锁定布局",
+    "拖动前或拖动中按住 Shift",
+    "撤掉插入提示并阻止落位。拖动中松开 Shift 可继续定位。",
+    "即时",
+    "",
+    ""
+   ]
+  ]
+ ],
+ [
+  "显示与停靠",
+  [
+   [
+    "B01",
+    "离开后自动收起",
+    "开启自动收起，移开鼠标并等待，默认 800 毫秒",
+    "两侧图标向内移动并淡出，宽高与圆角沿同一轮廓收拢。接近末尾才显示手柄内容。",
+    "动效",
+    "morph-island",
+    "自动收展"
+   ],
+   [
+    "B02",
+    "从标签展开",
+    "在手柄停留或点击空白处",
+    "沿当前进度展开，图标逐个浮现，轮廓在末尾轻微回落。可中途反向。",
+    "动效",
+    "morph-island",
+    "自动收展"
+   ],
+   [
+    "B03",
+    "手动显示或隐藏",
+    "点击托盘图标，或用“显示 / 隐藏分区栏”",
+    "悬浮栏从边缘展开或向边缘收起，内容同步淡入淡出。锁边模式直接切换可见性。",
+    "动效",
+    "sidebar-collapse",
+    "手动收展"
+   ],
+   [
+    "B04",
+    "切换屏幕边缘",
+    "右键选择屏幕边缘，或在「系统」中设置",
+    "上下边优先横排，左右边尽量窄排。手柄和预览会随边缘改变方向。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "B05",
+    "锁定或解除边缘",
+    "右键菜单、托盘或「系统」页选择锁定",
+    "锁定时申请工作区并暂停自动收起。快捷锁边会一并申请让系统任务栏自动隐藏，在「系统」页可单独选择。",
+    "系统",
+    "",
+    ""
+   ],
+   [
+    "B06",
+    "切换系统任务栏自动隐藏",
+    "锁边后使用“隐藏系统任务栏”",
+    "只撤销本次接管的自动隐藏。异常退出时由临时进程核对原进程和桌面会话。",
+    "系统",
+    "",
+    ""
+   ],
+   [
+    "B07",
+    "换屏或每屏显示一条",
+    "选择主屏、指定屏或每块屏幕，保存设置",
+    "指定屏按身份留存。暂时断开时回主屏，接回后优先按原身份复位。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "B08",
+    "空间不足时自动折行",
+    "增删图标、调整大小或改变可用宽度",
+    "分区之间与分区内部均能换行，拖放采用图标当前所在行和列。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "B09",
+    "分区独立折叠",
+    "点击展开的分区标签，或点击收起的胶囊",
+    "图标向标签收拢，其他分区同步补位。点击后展开，折叠状态按工作模式保存。",
+    "动效",
+    "",
+    "折叠分区"
+   ],
+   [
+    "B10",
+    "彩色分区点直达",
+    "收起后点击某一色点",
+    "临时展开对应分区，下次正常打开恢复原来的折叠组合。",
+    "动效",
+    "",
+    "自动收展"
+   ],
+   [
+    "B11",
+    "玻璃边缘反光",
+    "在两款玻璃主题上移动指针",
+    "高光沿轮廓追随鼠标。Liquid Glass 的反射范围与亮度更大。",
+    "动效",
+    "",
+    "玻璃高光"
+   ],
+   [
+    "B12",
+    "切换主题",
+    "改变深浅色或皮肤，或跟随系统变化",
+    "分区栏底色、文字、描边和指示颜色渐变过渡。",
+    "动效",
+    "",
+    "主题过渡"
+   ],
+   [
+    "B13",
+    "全屏避让",
+    "在分区栏所在屏进入和退出全屏",
+    "仅隐藏被全屏覆盖的栏、手柄与预览。退出时恢复之前的显示状态。",
+    "即时",
+    "",
+    ""
+   ]
+  ]
+ ],
+ [
+  "菜单与搜索",
+  [
+   [
+    "S01",
+    "打开图标右键菜单",
+    "右键已固定图标",
+    "右键菜单从指针附近先横向展开再向下或向上展开，子菜单沿用这一效果。",
+    "动效",
+    "dynamic-menu",
+    "右键菜单"
+   ],
+   [
+    "S02",
+    "管理运行中的窗口",
+    "右键“运行中”图标",
+    "窗口列表从指针处展开，可切换、固定或关闭同组窗口。",
+    "动效",
+    "dynamic-menu",
+    "右键菜单"
+   ],
+   [
+    "S03",
+    "打开栏菜单或托盘菜单",
+    "右键分区栏空白处或托盘图标",
+    "菜单沿可用方向展开。关闭即复位，保留原来的命令和快捷操作。",
+    "动效",
+    "dynamic-menu",
+    "右键菜单"
+   ],
+   [
+    "S04",
+    "唤出本地搜索",
+    "按 Ctrl + Alt + Space，或用托盘搜索入口",
+    "搜索框从中间展开，候选程序逐行出现，输入焦点停留在搜索框。",
+    "动效",
+    "command-palette",
+    "搜索面板"
+   ],
+   [
+    "S05",
+    "输入和清空查询",
+    "输入程序名或路径片段",
+    "即时过滤，结果逐行滑入。最多列出 60 项，同时展示最多 6 行。无匹配时显示空状态。",
+    "动效",
+    "command-palette",
+    "列表与选中"
+   ],
+   [
+    "S06",
+    "选择、确认和取消",
+    "用 ↑ ↓ 选择，回车或双击确认，Esc 取消",
+    "焦点行轻移并高亮。确认后启动或切换，取消时直接关闭。",
+    "动效",
+    "command-palette",
+    "列表与选中"
+   ]
+  ]
+ ],
+ [
+  "分区与设置",
+  [
+   [
+    "E01",
+    "切换设置页面",
+    "在五个设置页之间切换",
+    "选中底色拉伸后跟随标签，切换页面时列表逐行出现。",
+    "动效",
+    "tab-pill",
+    "标签切换"
+   ],
+   [
+    "E02",
+    "新建、改名与换色",
+    "在左栏选择分区，使用按钮或双击名称",
+    "对话框确认后，名称、色点与列表随选中项重新出现。",
+    "动效",
+    "",
+    "列表与选中"
+   ],
+   [
+    "E03",
+    "移动或删除分区",
+    "选择分区，上移、下移或删除",
+    "调整后列表依次滑入并定位到选中项。删除前先确认。",
+    "动效",
+    "",
+    "列表与选中"
+   ],
+   [
+    "E04",
+    "添加或编辑程序",
+    "添加程序、双击程序或使用编辑按钮",
+    "可以换成本地图片。图标会转成内嵌 PNG，导入备份后可继续使用。",
+    "动效",
+    "",
+    "列表与选中"
+   ],
+   [
+    "E05",
+    "排序、移动或移除程序",
+    "使用右侧列表的上下按钮、移动到分区或移除",
+    "列表更新后焦点跟随移动项，保存后生效。",
+    "动效",
+    "",
+    "列表与选中"
+   ],
+   [
+    "E06",
+    "导入与恢复默认",
+    "点击「从任务栏导入」，或确认「重置当前分区」",
+    "导入后条目逐行出现。重置只将当前模式改为常用、工具、系统三个内置分区，保存后应用。",
+    "动效",
+    "",
+    "列表与选中"
+   ],
+   [
+    "E07",
+    "拖动外观滑块",
+    "调整透明度、图标大小、圆角、间距或放大倍数",
+    "拖动时滑块弹性伸展并浮出当前值，松开后收回。停止调整约 70 毫秒后刷新预览。",
+    "动效",
+    "jelly-slider",
+    "滑块"
+   ],
+   [
+    "E08",
+    "切换复选项",
+    "勾选名称、放大、锁边、多屏、热键、缩入或图标目标",
+    "开关滑块向目标方向拉伸再回圆。热键和系统设置在保存后生效。",
+    "动效",
+    "toggle-switch",
+    "开关"
+   ],
+   [
+    "E09",
+    "调整数值",
+    "用步进框修改放大影响范围或缩入时长",
+    "加减数值时，新数值按方向上下滚入，支持键盘和步进按钮。",
+    "动效",
+    "number-stepper",
+    "数字调节"
+   ],
+   [
+    "E10",
+    "选择下拉项",
+    "选择标签样式、贴合边或显示屏",
+    "下拉面板沿展开方向弹出，选中即关闭并更新文字。",
+    "动效",
+    "spring-dropdown",
+    "下拉菜单"
+   ],
+   [
+    "E11",
+    "保存或取消编辑",
+    "点击设置窗口下方的保存或取消",
+    "保存时显示进度，写入成功才显示对勾。失败后保留编辑内容。取消会还原外观。",
+    "动效",
+    "loading-success",
+    "保存反馈"
+   ],
+   [
+    "E12",
+    "重新载入配置",
+    "使用菜单重载，或在外部修改配置文件",
+    "重新应用有效配置，成功时请求托盘通知。无法解析时保留现有界面。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "E13",
+    "开机自启和退出",
+    "用托盘切换自启，或退出程序",
+    "自启由用户选择。退出会释放工作区、预览资源、显示动效、热键与事件监听。",
+    "系统",
+    "",
+    ""
+   ],
+   [
+    "E14",
+    "切换工作模式",
+    "使用右键、托盘或启用后的 Ctrl + Alt + 1–9",
+    "替换整套分区和程序。展开时各分区按新布局收放，收起时更新色点。",
+    "动效",
+    "",
+    "折叠分区"
+   ],
+   [
+    "E15",
+    "备份与还原",
+    "在「工作模式与备份」中导出或导入",
+    "导入先替换当前草稿。检查分区、路径和系统选项，保存后才生效。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "E16",
+    "整体与单项动效",
+    "在「动效」页选择极简、流畅、灵动或自定义",
+    "总开关控制全部过渡。自定义可按项设置开关、速度、弹性和强度。",
+    "即时",
+    "",
+    ""
+   ],
+   [
+    "E17",
+    "性能自适应",
+    "根据刷新率和实时负载调整",
+    "按时间推进，依据提交耗时、迟到和显卡繁忙程度调整节奏，在兼容模式下同步调整分段。",
+    "即时",
+    "",
+    ""
+   ]
+  ]
+ ]
+];
+const colors=['#4c8dff','#23a675','#e79b21','#9265d8','#d5686e','#289ba9'];
+const $=id=>document.getElementById(id);
+const rows=groups.flatMap(g=>g[1]);
+const names=ref=>ref==='loading-success'?'Loading to success':ref.charAt(0).toUpperCase()+ref.slice(1).replaceAll('-',' ');
+const key='TaskbarZones.motion-selection.v1';
+const selected=new Set();
+try{for(const id of JSON.parse(localStorage.getItem(key)||'[]'))if(rows.some(r=>r[0]===id))selected.add(id)}catch{}
+let active=-1, only=false, timer;
+const say=msg=>{clearTimeout(timer);$('message').textContent=msg;timer=setTimeout(()=>$('message').textContent='',2800)};
+const buttons=[['全部操作',rows],...groups].map(([title,items],i)=>{
+ const el=document.createElement('button');el.style.setProperty('--spot',colors[i-1]);
+ el.innerHTML=title+'<span class="count">'+items.length+'</span>';
+ el.onclick=()=>{active=i-1;only=false;$('query').value='';$('kind').value='';render();window.scrollTo(0,0)};
+ $('nav').appendChild(el);return el
+});
+function sync(){
+ $('copy').disabled=$('clear').disabled=selected.size===0;
+ $('copyLabel').textContent='复制所选 ('+selected.size+')';
+ $('picked').textContent=selected.size;
+ $('picks').setAttribute('aria-pressed',only);
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',!only&&active===i-1));
+}
+function itemHTML([id,title,trigger,feedback,type,ref,tuning]){
+ const example=ref?'<a href="https://designbookmark.com/motion/'+ref+'" target="_blank" rel="noopener noreferrer">'+names(ref)+' ↗</a>':'';
+ const link=example+'<small>'+(tuning||(type==='系统'?'系统行为':'即时变化'))+'</small>';
+ return '<div class="grid item"><label class="check"><input type="checkbox" value="'+id+'" aria-label="'+id+' '+title+'" '+(selected.has(id)?'checked':'')+' id="row'+id+'"></label>'+
+ '<label for="row'+id+'"><span class="title"><code>'+id+'</code>'+title+'</span><span class="trigger">'+trigger+'</span></label>'+
+ '<div class="behavior"><span class="tag" data-kind="'+type+'">'+type+'</span>'+feedback+'</div><div class="ref">'+link+'</div></div>';
+}
+function render(){
+ const needle=$('query').value.trim().toLowerCase(), kind=$('kind').value;
+ let count=0, html='';
+ groups.forEach(([title,items],i)=>{
+   if(active>=0 && i!==active)return;
+   const matched=items.filter(r=>(!only||selected.has(r[0]))&&(!kind||r[4]===kind)&&
+    (title+' '+r.join(' ')+' '+names(r[5])).toLowerCase().includes(needle));
+   if(!matched.length)return;
+   count+=matched.length;
+   html+='<h2 class="section-title" style="--spot:'+colors[i]+'"><i></i>'+title+' <small>/ '+String(matched.length).padStart(2,'0')+'</small></h2>'+
+   '<div class="legend grid"><span>选</span><span>操作与触发方式</span><span>当前反馈</span><span>参考与单项设置</span></div>'+matched.map(itemHTML).join('');
+ });
+ $('list').innerHTML=html||'<p class="empty">'+(only&&!selected.size?'还没有勾选项目。点击“全部操作”挑选。':'没有匹配项，试试其他关键词或筛选条件。')+'</p>';
+ $('total').textContent=count+' / '+rows.length;
+ sync()
+}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify([...selected]))}catch{say('本次选择只在当前页面保留')}
+ sync()
+}
+$('list').onchange=e=>{
+ const box=e.target;if(box.type!=='checkbox')return;
+ box.checked?selected.add(box.value):selected.delete(box.value);persist();if(only)render()
+};
+$('query').oninput=$('kind').onchange=()=>{render();window.scrollTo(0,0)};
+$('picks').onclick=()=>{only=!only;active=-1;$('query').value='';$('kind').value='';render();window.scrollTo(0,0)};
+$('clear').onclick=()=>{selected.clear();only=false;persist();render()};
+$('copy').onclick=async()=>{
+ const body=rows.filter(r=>selected.has(r[0])).map(([id,title,,,type,ref,tuning])=>id+' '+title+(tuning?' · '+tuning:'')+(ref?' · '+names(ref)+'  https://designbookmark.com/motion/'+ref:'')).join('\n');
+ const output='TaskbarZones 希望调整的操作与参考动效\n'+body;
+ try{await navigator.clipboard.writeText(output);say('已复制 '+selected.size+' 项')}
+ catch{$('selection').value=output;$('manual').showModal();$('selection').select()}
+};
+render();
+</script>
+</body>
+</html>
