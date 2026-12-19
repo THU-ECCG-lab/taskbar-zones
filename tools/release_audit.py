@@ -9,7 +9,22 @@ import re
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 STAMP = (1980, 1, 1, 0, 0, 0)
-SHARED = set("""
+# Only these reviewed widget renders may ship with the two localized guides.
+SCREENSHOTS = {
+    "docs/screenshots/en-US/appearance.png": "89476c245b78ad2d0932cac147cf906117fd1666c9661a121c4f5a0ff839eb8a",
+    "docs/screenshots/en-US/bar.png": "04f4b6302efc587a2dd9b92f771173ab5c6837d5c872db575c2a3871b0963a22",
+    "docs/screenshots/en-US/motion.png": "dd7d59684e115cd6d4a52672ca1502616e8d19ce9870ce2382ab6ced18f2de3e",
+    "docs/screenshots/en-US/search.png": "a9fedc723c6cb2d9b286f0e86dcbc8bed9711a82c2a3803a27a10a18ee61621b",
+    "docs/screenshots/en-US/workspaces.png": "2c452ec9454294d7a7270e81605d8cb8ac80afbcf8f7a4bd52289e3c2bfd5573",
+    "docs/screenshots/en-US/zones.png": "e79a3cda01ea2647f827d11456993d76deb110b93d6a33b7a9275359de1f67f6",
+    "docs/screenshots/zh-CN/appearance.png": "bf75d0b70d7f977ee638a334a6fcd6f16c413d871e40b581351a6f911191e5bd",
+    "docs/screenshots/zh-CN/bar.png": "26ae5e18c0f4b2d6faef435e00a47e22cb2a8c03f8b7591043e81ee40ae98c6d",
+    "docs/screenshots/zh-CN/motion.png": "9a62d863f5c11c55932f7b3278bf1e9a9ce8bf24302db709484409000024f2b4",
+    "docs/screenshots/zh-CN/search.png": "5c8593498597153869ff2a971d95bf29c1449a07fc6ecfe94b43efaec18cc68b",
+    "docs/screenshots/zh-CN/workspaces.png": "0e461ba812a4d364f79215f8e524ba6ad929de5406a5b9d0a56c6066d958131d",
+    "docs/screenshots/zh-CN/zones.png": "bf6c127c0636bf46f642891e1cbf1fe6263d225ce1c0e31d9e67e7d3cda9555d"
+}
+SHARED = set(SCREENSHOTS) | set("""
 LICENSE README.md README.zh-CN.md QUICKSTART.txt 使用说明.txt PRIVACY.md PRIVACY.zh-CN.md
 CHANGELOG.md SECURITY.md THIRD_PARTY_NOTICES.md RELEASING.md RELEASING.en.md
 app.ico docs/操作与动效清单.html docs/Interactions.html licenses/GPL-3.0.txt licenses/LGPL-3.0.txt
@@ -179,6 +194,8 @@ def validate(archive, markers, runtime=None):
                     and info.external_attr == 0x20 and info.create_system == 0,
                     f"Unexpected metadata on {name}")
             data = z.read(info)
+            if name in SCREENSHOTS:
+                require(sha256(data).hexdigest() == SCREENSHOTS[name], f"Unreviewed screenshot {name}")
             if runtime and name in runtime:
                 require(sha256(data).digest() == runtime[name], f"Runtime changed in archive {name}")
                 scan(data, name, markers, dependency=True)

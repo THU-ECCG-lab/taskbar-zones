@@ -20,7 +20,7 @@ The portable bundle uses the PyInstaller 6.22.3 bootloader under its distributio
 
 ## Application icons
 
-The application reads program icons at runtime using Windows APIs. Users may also supply custom icons in their local configuration. No third-party application icons are bundled in this repository, and the repository contains no screenshots. The repository includes the project's own application icon and check marks. The optional interaction checklist links to DesignBookmark Motion examples in a browser. It contains no third-party animation code.
+The application reads program icons at runtime using Windows APIs. Users may also supply custom icons in their local configuration. Documentation screenshots show the Windows system icons displayed by the default layout. The repository includes the project's application icon and check marks. Windows icons are supplied by the operating system at runtime. The optional interaction checklist links to DesignBookmark Motion examples in a browser. It contains no third-party animation code.
 
 ## Windows APIs
 

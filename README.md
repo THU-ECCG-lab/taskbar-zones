@@ -4,6 +4,33 @@
 
 Group apps by task, switch windows from a preview and drag a label to move a whole zone. Research, stocks, programming and everyday workspaces keep their own zones and shortcuts. Appearance and system preferences are shared. Choose `TaskbarZones-1.0-en-US-windows-x64.zip` for English or `TaskbarZones-1.0-zh-CN-windows-x64.zip` for Simplified Chinese. Both editions have the same features.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/en-US/bar.png" width="530" alt="Dark bar with Favorites, Tools and System and six built-in Windows apps">
+</p>
+
+The bar starts at the bottom of the primary display. Click a zone label to fold its icons into a pill, then click again to expand.
+
+| Zones and apps | Full-window Genie |
+| :---: | :---: |
+| ![Zones and apps with File Explorer and Notepad in Favorites](docs/screenshots/en-US/zones.png) | ![Custom motion controls with a 320 ms Genie transition and GPU rendering preferred](docs/screenshots/en-US/motion.png) |
+
+<details>
+<summary>View workspaces, search and appearance settings</summary>
+
+Press `Ctrl + Alt + Space` to search the active workspace.
+
+| Workspaces and backups | App search |
+| :---: | :---: |
+| ![Default and four built-in workspace templates with export and restore controls](docs/screenshots/en-US/workspaces.png) | ![Search results for the six built-in apps in the default workspace](docs/screenshots/en-US/search.png) |
+
+**Appearance and themes**
+
+![Four themes, icon sizing, zone labels and handle styles in Appearance](docs/screenshots/en-US/appearance.png)
+
+</details>
+
 ## Choose a language
 
 Keep each edition in its own folder. Exit the other instance from the tray before starting a different edition. The language marker next to the executable, `language.txt`, contains `en-US` or `zh-CN`. The source package defaults to Chinese. Change the marker to `en-US` before the first run for English. Existing workspace, zone and shortcut names stay as saved. Native file pickers can use the Windows display language.

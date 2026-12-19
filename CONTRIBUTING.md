@@ -8,7 +8,7 @@ Thanks for helping improve TaskbarZones.
 - To test actual Windows minimisation on an interactive desktop, run `venv\Scripts\python.exe tools\check_minimize.py`. It only minimises its own fixture windows. Report display count and scaling along with results.
 - Keep `.bat` files **pure ASCII with CRLF line endings**. `cmd.exe` decodes batch files with the OEM codepage and non-ASCII text breaks parsing.
 - Never commit `config.json`, `config.json.bak` or `logs/`. They contain machine-specific paths, installed application names and window titles.
-- Do not add desktop screenshots to the repository, README files or issues. If a report needs a visual, describe the layout or use synthetic names.
+- Keep desktop captures, window titles and personal settings out of the repository and issues. Documentation images in `docs/screenshots/` must show isolated app widgets with the built-in layout. Review the pixels and PNG metadata before updating the approved hashes in `tools/release_audit.py`.
 - Keep `README.md` and `README.zh-CN.md` in sync: same section order, same feature claims.
 
 - For graphics work run the additional checks in [RELEASING.md](RELEASING.md). Use the composition and stability fixtures for graphics changes. Keep submitted frames, sampled frames and hardware scan-out measurements separate.

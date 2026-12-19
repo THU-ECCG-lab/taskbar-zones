@@ -4,6 +4,33 @@
 
 把常用程序按任务放进分区。点击图标可启动或切换，拖动标签能移动整组应用。科研、股票、编程和日常四套工作模式可独立调整，同一套外观和系统设置在模式间共用。
 
+## 界面预览
+
+<p align="center">
+  <img src="docs/screenshots/zh-CN/bar.png" width="530" alt="深色分区栏中的常用、工具、系统三个分区和六个 Windows 应用">
+</p>
+
+首次启动时，分区栏位于主屏底部中央。点击分区名称可将这一组图标折叠为胶囊，再点一次展开。
+
+| 分区与程序 | 整窗 Genie 动效 |
+| :---: | :---: |
+| ![分区与程序设置，常用分区包含文件资源管理器和记事本](docs/screenshots/zh-CN/zones.png) | ![自定义动效设置，整窗 Genie 使用 320 毫秒时长并优先使用 GPU](docs/screenshots/zh-CN/motion.png) |
+
+<details>
+<summary>查看工作模式、应用搜索和外观设置</summary>
+
+按 `Ctrl + Alt + Space` 搜索当前模式中的应用。
+
+| 工作模式与备份 | 应用搜索 |
+| :---: | :---: |
+| ![默认布局及四套内置工作模式，可以导出和恢复备份](docs/screenshots/zh-CN/workspaces.png) | ![应用搜索面板显示默认布局的六个系统入口](docs/screenshots/zh-CN/search.png) |
+
+**外观与主题**
+
+![外观设置中的四款主题、图标大小、分区标签和手柄样式](docs/screenshots/zh-CN/appearance.png)
+
+</details>
+
 ## 选择版本
 
 中文包为 `TaskbarZones-1.0-zh-CN-windows-x64.zip`，英文包为 `TaskbarZones-1.0-en-US-windows-x64.zip`。两个版本功能相同，建议分别解压，启动另一个版本前先从托盘退出当前实例。程序旁的 `language.txt` 选择界面语言，中文用 `zh-CN`，英文用 `en-US`。源码包默认中文。首次启动前可修改语言标记，已有的模式、分区与程序名称保留原文。系统文件选择框等原生控件可能使用 Windows 的显示语言。

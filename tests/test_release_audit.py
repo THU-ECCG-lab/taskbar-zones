@@ -19,6 +19,30 @@ class ReleaseAudit(unittest.TestCase):
             self.assertNotIn(Path(name).suffix, {".log", ".bak", ".env", ".key", ".vbs", ".lnk"})
         self.assertIn("config.example.en-US.json", audit.SOURCE)
 
+    def test_screenshots_are_reviewed_and_localized(self):
+        root = Path(__file__).resolve().parents[1]
+        for locale, guide in (("zh-CN", "README.zh-CN.md"), ("en-US", "README.md")):
+            text = (root / guide).read_text(encoding="utf8")
+            prefix = f"docs/screenshots/{locale}/"
+            paths = {p for p in audit.SCREENSHOTS if p.startswith(prefix)}
+            self.assertTrue(paths)
+            self.assertEqual(text.count("docs/screenshots/"), len(paths))
+            for path in paths:
+                self.assertIn(path, text)
+                self.assertIn(path, audit.SHARED)
+                self.assertEqual(audit.sha256((root / path).read_bytes()).hexdigest(), audit.SCREENSHOTS[path])
+
+    def test_replacing_a_reviewed_screenshot_blocks_packaging(self):
+        name = next(iter(audit.SCREENSHOTS))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(audit, "SOURCE", {name}):
+            root = Path(tmp)
+            (root / name).parent.mkdir(parents=True)
+            (root / name).write_bytes(b"unreviewed")
+            archive = root / "test.zip"
+            audit.make_zip(archive, root, audit.SOURCE)
+            with self.assertRaisesRegex(ValueError, "Unreviewed screenshot"):
+                audit.validate(archive, set())
+
     def test_names_cannot_escape_or_alias_inputs(self):
         for name in ("../saved", "/outside", "app/../../outside", "app//config", r"app\config",
                      "file:stream", "app/./alias", "app/one.", "app/two ", ""):
