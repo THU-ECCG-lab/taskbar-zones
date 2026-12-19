@@ -2,3 +2,6 @@
 *.ico binary
 *.png binary
 licenses/*.txt -text
+# These files are compared byte for byte with the built-in layouts.
+language.txt text eol=lf
+config.example*.json text eol=lf

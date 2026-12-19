@@ -25,7 +25,7 @@ SCREENSHOTS = {
     "docs/screenshots/zh-CN/zones.png": "bf6c127c0636bf46f642891e1cbf1fe6263d225ce1c0e31d9e67e7d3cda9555d"
 }
 SHARED = set(SCREENSHOTS) | set("""
-LICENSE README.md README.zh-CN.md QUICKSTART.txt 使用说明.txt PRIVACY.md PRIVACY.zh-CN.md
+LICENSE CODE_SIGNING.md README.md README.zh-CN.md QUICKSTART.txt 使用说明.txt PRIVACY.md PRIVACY.zh-CN.md
 CHANGELOG.md SECURITY.md THIRD_PARTY_NOTICES.md RELEASING.md RELEASING.en.md
 app.ico docs/操作与动效清单.html docs/Interactions.html licenses/GPL-3.0.txt licenses/LGPL-3.0.txt
 """.split())
@@ -35,7 +35,7 @@ i18n icons importer main minitab motion panels preferences preview profiles reco
 surfaces theme widgets winapi window_frame windows
 """.split()}
 SOURCE = SHARED | APP | set("""
-.gitattributes .gitignore CONTRIBUTING.md _py.bat app/assets/check.png app/assets/check@2x.png
+.github/workflows/windows-release.yml .gitattributes .gitignore CONTRIBUTING.md _py.bat app/assets/check.png app/assets/check@2x.png
 config.example.json config.example.en-US.json install_startup.bat language.txt run.bat run.py
 setup_env.bat uninstall_startup.bat
 tests/test_distribution.py tests/test_genie.py tests/test_motion.py tests/test_regressions.py
@@ -44,6 +44,8 @@ tools/build_release.py tools/check_composition.py tools/check_curve.py tools/che
 tools/check_minimize.py tools/check_motion.py tools/check_recovery.py tools/check_relay.py
 tools/check_settings.py tools/check_stability.py tools/make_icon.py tools/make_shortcut.py
 tools/release_audit.py tools/selftest.py tools/startup.py
+tools/requirements-windows.lock tools/signpath-artifact.xml tools/prepare_signing.py
+tests/test_signing.py
 """.split())
 PORTABLE = SHARED | {"language.txt", "config.example.json", "TaskbarZones.exe",
                      "licenses/Python.txt", "licenses/PyInstaller.txt", "_internal/base_library.zip"}

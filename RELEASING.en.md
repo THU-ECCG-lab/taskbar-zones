@@ -46,3 +46,22 @@ venv\Scripts\python.exe tools\build_release.py
 Render documentation images from isolated app widgets using the built-in layout. Check every image and its PNG metadata before updating the approved SHA-256 values. The builder checks these hashes, the source allowlist, both examples, archive names, metadata, local paths, credential patterns, embedded Python modules and dependency bytes. It creates a shared source ZIP and English and Simplified Chinese portable ZIPs in `dist/1.0-public/`. The portable editions differ in `language.txt` and `config.example.json`. The builder normalizes ZIP metadata and preserves upstream notices and shared libraries.
 
 Verify all three SHA-256 hashes, unpack separately and rerun the source tests. Check file versions, Qt plugins, translations and offline help. On a dedicated desktop test first launch, settings generation, a second launch, minimize and restore, clean exit, restart and migration. Check that fresh settings match the example in each edition. This build is unsigned. The local build process performs no online publication.
+
+## Windows verification and signing
+
+The source tree contains a manual GitHub Actions workflow in `.github/workflows/windows-release.yml`. Run **Windows release verification** on the public main branch with **Request signing** left off. It downloads a SHA-256 pinned CPython distribution and verifies the Windows wheels in `tools/requirements-windows.lock`. It runs the test suite and audits both portable archives plus the source ZIP. The summary records the executable hash. This mode stores no build artifact, uses no signing secret and makes no release.
+
+To repeat the candidate checks with the same clean Windows x64 interpreter, run the following commands in a fresh checkout before changing any settings.
+
+```bat
+python -m pip install --only-binary=:all: --require-hashes -r tools/requirements-windows.lock
+python -m unittest discover -s tests -v
+python tools/build_release.py
+python tools/prepare_signing.py
+```
+
+Review the [Code signing policy](CODE_SIGNING.md). Only after formal acceptance, enable multi-factor authentication for both services, restrict the SignPath GitHub App to this repository, and link the hosted GitHub build system to the approved project. In SignPath import `tools/signpath-artifact.xml`, require manual approval and restrict the submitter to submitting requests. The default ZIP sent by the upload action contains one file at the root.
+
+Configure a protected GitHub environment named `signpath-release` for reviewed main-branch builds. Store the submission token as the environment secret `SIGNPATH_API_TOKEN`. Set the environment variables `SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG` and `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG` from the approved account. Keep the repository variable `SIGNPATH_FOUNDATION_ENABLED` unset until all checks are complete. With that variable set to `true`, the owner can start a run with the signing input selected. Check the exact commit, version and unsigned executable hash in the run and in SignPath before approval.
+
+The signed output is a review artifact only. Verify the signed payload against the unsigned input, rebuild the two portable archives with that verified executable, update documentation and checksums, and rerun release checks before publishing under a fresh version. The workflow never updates GitHub Releases. See [SignPath GitHub integration](https://docs.signpath.io/trusted-build-systems/github) and [artifact configuration](https://docs.signpath.io/artifact-configuration/reference).

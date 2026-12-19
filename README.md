@@ -1,6 +1,6 @@
 # TaskbarZones 1.0 for Windows
 
-[简体中文](README.zh-CN.md) · [Quick start](QUICKSTART.txt) · [Interaction checklist](docs/Interactions.html) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Quick start](QUICKSTART.txt) · [Interaction checklist](docs/Interactions.html) · [Privacy](PRIVACY.md) · [Changes](CHANGELOG.md) · [Code signing policy](CODE_SIGNING.md)
 
 Group apps by task, switch windows from a preview and drag a label to move a whole zone. Research, stocks, programming and everyday workspaces keep their own zones and shortcuts. Appearance and system preferences are shared. Choose `TaskbarZones-1.0-en-US-windows-x64.zip` for English or `TaskbarZones-1.0-zh-CN-windows-x64.zip` for Simplified Chinese. Both editions have the same features.
 
@@ -45,6 +45,10 @@ The **Windows 10/11 x64 portable build** includes Python and Qt. Extract the com
 4. A clean launch uses the Default workspace on the primary display, centered above the bottom edge. Favorites holds File Explorer and Notepad. Tools holds Calculator and Snipping Tool. System holds Settings and Task Manager. `config.example.json` is an importable copy of these defaults. In the source kit the English example is `config.example.en-US.json`. Start at sign-in is optional. Reconfigure it after moving the program.
 
 **From source**, install a compatible Windows x64 Python 3.10 or later, run `setup_env.bat` to create a virtual environment and download PySide6-Essentials, then run `run.bat`. See [the build guide](RELEASING.en.md) for the exact build environment.
+
+## Uninstall
+
+Turn off **Start at sign-in** in the tray menu, exit TaskbarZones and check that the Windows taskbar has returned to its preferred state. Save a private copy of your configuration if needed. You can then remove the extracted folder. If the app is already gone, remove only its own `TaskbarZones.vbs` from the current user's Startup folder if present.
 
 ## Daily use
 

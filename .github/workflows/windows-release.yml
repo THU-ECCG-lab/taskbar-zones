@@ -1,0 +1,139 @@
+name: Windows release verification
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_signing:
+        description: Request a manually approved signature after Foundation onboarding
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 25
+    outputs:
+      version: ${{ steps.inspect.outputs.version }}
+      artifact: ${{ steps.unsigned.outputs.artifact-id }}
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHONUTF8: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Require explicit onboarding for any signing request
+        if: inputs.request_signing
+        env:
+          READY: ${{ vars.SIGNPATH_FOUNDATION_ENABLED }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if ($env:READY -cne 'true' -or $env:GITHUB_ACTOR -ne $env:OWNER -or $env:GITHUB_TRIGGERING_ACTOR -ne $env:OWNER) {
+            throw 'Signing is not enabled for this run.'
+          }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install pinned CPython and verify Windows wheels
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'cpython.tar.gz'
+          $runtime = Join-Path $env:RUNNER_TEMP 'taskbar-python'
+          New-Item -ItemType Directory -Path $runtime | Out-Null
+          $url = 'https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz'
+          Invoke-WebRequest -Uri $url -OutFile $archive -MaximumRetryCount 2
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne 'b5bd28026facbca690b9bd546d98e638a1fa9351298de0896f0d31073c4e7a81') { throw 'CPython digest mismatch' }
+          tar.exe -xzf $archive -C $runtime
+          if ($LASTEXITCODE) { throw 'Extraction failed' }
+          $python = Join-Path $runtime 'python\python.exe'
+          "BUILD_PYTHON=$python" >> $env:GITHUB_ENV
+          & $python -I -m pip --isolated install --no-cache-dir --disable-pip-version-check --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r tools/requirements-windows.lock
+          if ($LASTEXITCODE) { throw 'Failed to install verified dependencies' }
+          & $python -I -m pip check
+
+      - name: Run tests with synthetic windows and temporary settings
+        run: |
+          & $env:BUILD_PYTHON -B -X utf8 -m unittest discover -s tests -v
+
+      - name: Build and audit both portable editions and source
+        run: |
+          & $env:BUILD_PYTHON -B -X utf8 tools/build_release.py
+
+      - name: Verify the single first-party executable
+        id: inspect
+        run: |
+          & $env:BUILD_PYTHON -B -X utf8 tools/prepare_signing.py
+          if ($LASTEXITCODE) { throw 'Could not verify the executable' }
+          $exe = Get-Item -LiteralPath .test-output/unsigned/TaskbarZones.exe
+          $version = $exe.VersionInfo.ProductVersion
+          if ($version -notmatch '^\d+(\.\d+){1,3}$') { throw 'Unexpected product version' }
+          if ((Get-AuthenticodeSignature $exe.FullName).Status -ne 'NotSigned') { throw 'Expected an unsigned input' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "### TaskbarZones $version • Windows x64" >> $env:GITHUB_STEP_SUMMARY
+          "Both language builds contain the same unsigned executable. No release has been published." >> $env:GITHUB_STEP_SUMMARY
+          "Unsigned EXE SHA-256 • $((Get-FileHash $exe.FullName).Hash)" >> $env:GITHUB_STEP_SUMMARY
+
+      - name: Upload only TaskbarZones.exe for a signing request
+        id: unsigned
+        if: inputs.request_signing
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: unsigned-exe-${{ github.run_attempt }}
+          path: .test-output/unsigned/TaskbarZones.exe
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    name: Await manual SignPath approval
+    if: inputs.request_signing && vars.SIGNPATH_FOUNDATION_ENABLED == 'true' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    needs: build
+    environment: signpath-release
+    permissions:
+      actions: read
+      contents: read
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Request signing of the GitHub Actions artifact
+        uses: signpath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.artifact }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 1200
+          output-artifact-directory: signed
+          parameters: |
+            version: ${{ toJSON(needs.build.outputs.version) }}
+
+      - name: Verify Windows signature and metadata before saving for review
+        env:
+          EXPECTED_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          $file = Get-Item -LiteralPath signed/TaskbarZones.exe
+          $info = $file.VersionInfo
+          if ($info.ProductName -cne 'TaskbarZones' -or $info.OriginalFilename -cne 'TaskbarZones.exe' -or
+              $info.ProductVersion -cne $env:EXPECTED_VERSION -or $info.FileVersion -cne $env:EXPECTED_VERSION) {
+            throw 'Signed file metadata does not match the build.'
+          }
+          $sig = Get-AuthenticodeSignature $file.FullName
+          if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate -or
+              $sig.SignerCertificate.GetNameInfo('SimpleName', $false) -cne 'SignPath Foundation') {
+            throw 'Expected a valid timestamped SignPath Foundation signature.'
+          }
+          Get-FileHash $file.FullName -Algorithm SHA256
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-exe-for-review-${{ github.run_attempt }}
+          path: signed/TaskbarZones.exe
+          if-no-files-found: error
+          retention-days: 1

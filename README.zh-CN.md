@@ -1,6 +1,6 @@
 # TaskbarZones 1.0 · Windows 分区栏
 
-[English](README.md) · [使用说明](使用说明.txt) · [操作与动效清单](docs/操作与动效清单.html) · [隐私说明](PRIVACY.zh-CN.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · [使用说明](使用说明.txt) · [操作与动效清单](docs/操作与动效清单.html) · [隐私说明](PRIVACY.zh-CN.md) · [版本记录](CHANGELOG.md) · [代码签名政策 · Code signing policy](CODE_SIGNING.md)
 
 把常用程序按任务放进分区。点击图标可启动或切换，拖动标签能移动整组应用。科研、股票、编程和日常四套工作模式可独立调整，同一套外观和系统设置在模式间共用。
 
@@ -45,6 +45,10 @@
 4. 全新安装使用内置的「默认布局」，位于主屏底部居中。常用分区有文件资源管理器和记事本，工具分区有计算器和截图工具，系统分区有设置和任务管理器。`config.example.json` 是可导入的完整默认配置。需要自启时在托盘菜单开启。移动程序目录后应在新位置重新设置。
 
 **源码启动**需要 Windows x64、Python 3.10 或更高的兼容版本和 PySide6-Essentials。双击 `setup_env.bat` 创建本地虚拟环境并下载依赖，再运行 `run.bat`。实际构建环境见 [RELEASING.md](RELEASING.md)。
+
+## 卸载
+
+在托盘菜单关闭开机自启，退出分区栏，确认 Windows 任务栏已恢复为你需要的状态。如需保留布局，请先私下备份配置，再移除解压目录。如果程序已被移除，检查当前用户的“启动”文件夹，仅移除分区栏留下的 `TaskbarZones.vbs`。
 
 ## 日常操作
 
